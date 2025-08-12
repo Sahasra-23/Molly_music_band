@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MOLLY - Rock Band</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0b0b0b;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+  /* Hero Section */
+.hero {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Darkens the image */
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 1; /* Makes sure text is above the overlay */
+}
+
+.hero-text h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+  margin: 0;
+}
+
+.hero-text p {
+  font-size: 1.25rem;
+  margin-top: 1rem;
+  color: #d1d5db;
+}
+
+.hero-btn {
+  margin-top: 2rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  background-color: #e11d48;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.hero-btn:hover {
+  background-color: #be123c;
+}
+
+    /* General Section Styling */
+    section {
+      padding: 5rem 1rem;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* Meet the Band */
+    .band-container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .band-container h2 {
+      border-radius: 0.5rem;
+  
+  display: block;
+  margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+  justify-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .band-members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.band-members > div {
+  flex: 0 0 250px; /* fixed size */
+  text-align: center;
+}
+
+.band-members img {
+  width: 300px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.6);
+}
+
+.band-name {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .band-members > div {
+    flex: 0 0 45%;
+  }
+}
+
+@media (max-width: 500px) {
+  .band-members > div {
+    flex: 0 0 100%;
+  }
+}
+
+    /* Upcoming Shows */
+    .bg-section {
+      background-image: url("https://media.istockphoto.com/id/166225648/photo/concert-in-pink.jpg?s=612x612&w=0&k=20&c=iWjnVNnwMRz3RD7PthJh6jC4x_PGUFKNpBJZNz2i-EM=");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 100px 0;      /* Adds top and bottom space */
+  min-height: 400px;     /* Makes the section taller */
+    }
+
+    .show-card {
+      background-color: #111827;
+      padding: 1rem;
+      border-radius: 0.5rem;
+    }
+
+    .show-card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    /*gallary */
+   .gallery-section {
+  padding: 60px 0;
+  background-color: #111; /* Dark background to match theme */
+  text-align: center;
+}
+
+.gallery-section h2 {
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+}
+
+
+
+    /* Social Links */
+    .social-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      font-size: 1.25rem;
+      color: #ef4444;
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Form Styling */
+    form {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border-radius: 0.375rem;
+      border: none;
+      background-color: #1f2937;
+      color: white;
+    }
+
+    form button {
+      background-color: #dc2626;
+      padding: 0.5rem 1.5rem;
+      border: none;
+      border-radius: 0.375rem;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    form button:hover {
+      background-color: #b91c1c;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #111827;
+      padding: 1.5rem;
+      text-align: center;
+      color: #9ca3af;
+    }
+
+    footer a {
+      color: #9ca3af;
+      margin: 0 0.5rem;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+  <img src="https://i.postimg.cc/FRhJ8Kq9/main.jpg" alt="Concert Stage" class="hero-img">
+  <div class="overlay"></div>
+  <div class="hero-text">
+    <h1>MOLLY</h1>
+    <p>Fueling the fire of ROCK</p>
+    <a href="#shows" class="hero-btn">Catch Us Live</a>
+    
+  </div>
+</section>
+
+  <!-- Meet the Band -->
+  <section id="meet-band" style="background-color:black;">
+    <div class="band-container text-center">
+      <h2>Meet The Band</h2>
+      <div class="band-members">
+         <div>
+          <img src="https://i.postimg.cc/MG2B05mf/reuban.jpg" alt="Reuben"/>
+          <p class="band-name">Reuben - Lead Guitarist</p>
+        </div>
+        
+        <div>
+          <img src="https://i.postimg.cc/1RJpxpsb/christy.jpg" alt="Christy"/>
+          <p class="band-name">Christy - Singer</p>
+        </div>
+        <div>
+          <img src="https://i.postimg.cc/fTyYMJby/ethan.jpg" alt="Ethan"/>
+          <p class="band-name">Ethan - Bassist</p>
+        </div>
+        <div>
+          <img src="https://i.postimg.cc/CxfDfXkV/nicholas.jpg" alt="Nicholas"/>
+          <p class="band-name">Nicholas Briggs - Rhythm guitarist</p>
+        </div>
+        <div>
+          <img src="https://i.postimg.cc/RVYKh43R/joel.jpg" alt="Joel on drums"/>
+          <p class="band-name">Joel Thomas Mario - Drummer</p>
+        </div>
+       
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Shows -->
+  <section id="shows" class="bg-section">
+    <div class="band-container text-center">
+      <h2 style="font-size:1.875rem; font-weight:bold; margin-bottom:2.5rem;">Upcoming Shows</h2>
+      <div class="grid grid-3">
+        <div class="show-card">
+          <h3>Bangalore</h3>
+          <p>August 25, 2025</p>
+          <p>Hard Rock Cafe</p>
+        </div>
+        <div class="show-card">
+          <h3>Mumbai</h3>
+          <p>September 10, 2025</p>
+          <p>Mehboob Studios</p>
+        </div>
+        <div class="show-card">
+          <h3>Delhi</h3>
+          <p>October 3, 2025</p>
+          <p>JLN Stadium</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!--  gallary-->
+     <section id="gallery" class="gallery-section">
+  <h2>Photo Gallery</h2>
+  <div class="gallery-grid">
+    <img src="https://i.postimg.cc/nz1qhm7j/1.jpg" alt="Live performance 1">
+    <img src="https://i.postimg.cc/zvXKbfSd/2.jpg" alt="Live performance 2">
+    <img src="https://i.postimg.cc/XqHFw0sn/3.jpg" alt="Live performance 3">
+  </div>
+</section>
+
+  <!-- Social Section -->
+  <section style="background-color:black;" class="text-center">
+    <h2 style="font-size:1.875rem; font-weight:bold; margin-bottom:1.5rem;">Follow us on our page</h2>
+    <a href="https://www.instagram.com/mollyblr_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="social-link">
+      @mollyblr_ on Instagram
+    </a>
+    <p style="color:#9ca3af;">More on Spotify and YouTube soon!</p>
+  </section>
+
+  <!-- Contact Form -->
+  <section style="background-color:black;" class="text-center">
+    <h2 style="font-size:1.875rem; font-weight:bold; margin-bottom:1.5rem;">Get in Touch</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Message" rows="4" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 MOLLY. All Rights Reserved.</p>
+    <div style="margin-top:1rem;">
+      <a href="https://www.instagram.com/mollyblr_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">Spotify</a>
+    </div>
+  </footer>
+
+</body>
+</html>
